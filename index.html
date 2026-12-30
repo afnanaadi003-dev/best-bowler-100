@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Best Bowlers of the Cricket World</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (dreamy editorial) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            twilight: {
+              950: '#030b08',
+              900: '#051510',
+              800: '#09241c',
+              700: '#0f362a',
+            },
+            floodlight: {
+              100: '#fff6dc',
+              300: '#f9e09b',
+              400: '#f5c86b',
+              500: '#e2a93b',
+            },
+            crimson: {
+              500: '#d92638',
+              600: '#b31b2b',
+              700: '#82101d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 200, 107, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 8%, rgba(20, 184, 134, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(16, 78, 59, 0.28), transparent 60%),
+        linear-gradient(180deg, #04110d 0%, #061b15 45%, #030907 100%);
+      color: #f3f7f4;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient stadium light mist */
+    .stadium-mist {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(245, 200, 107, 0.12), transparent 55%),
+        radial-gradient(ellipse at 50% 110%, rgba(13, 148, 108, 0.12), transparent 50%);
+    }
+
+    /* Glassmorphism panel */
+    .glass {
+      background: linear-gradient(145deg, rgba(12, 39, 31, 0.62), rgba(5, 19, 15, 0.72));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 200, 107, 0.18);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(11, 36, 28, 0.68), rgba(5, 17, 13, 0.82));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 200, 107, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  box-shadow 0.32s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 200, 107, 0.48);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 200, 107, 0.12);
+    }
+
+    /* Gold shimmer text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff8e1 0%, #f5c86b 45%, #e2a93b 78%, #fff1c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hide scrollbars cleanly for horizontal pill rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle fade-up animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Portrait skeleton pulse */
+    .img-skeleton {
+      background: linear-gradient(110deg, rgba(16, 48, 38, 0.8) 8%, rgba(28, 74, 59, 0.65) 18%, rgba(16, 48, 38, 0.8) 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position-x: -200%; }
+    }
+
+    /* Custom canvas positioning */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hero illustration container */
+    #stumpCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-floodlight-400/30 selection:text-floodlight-100">
+
+  <!-- Ambient Stadium Mist & Floating Dust Canvas -->
+  <div class="stadium-mist"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10">
+
+    <!-- Sticky Dreamy Header -->
+    <header class="sticky top-0 z-40 border-b border-floodlight-400/15 bg-twilight-950/75 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full border border-floodlight-400/40 bg-gradient-to-br from-crimson-500 to-crimson-700 shadow-lg shadow-crimson-700/40 transition group-hover:scale-105">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-floodlight-100" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M5.5 7.5c3.5 2 6.5 5 8.5 8.5M8 4.8c3.8 2.2 7 5.4 9.2 9.2" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-sm font-bold tracking-wider text-floodlight-100 sm:text-base">
+              SEAM &amp; SPIN
+            </div>
+            <div class="text-[10px] font-medium uppercase tracking-[0.22em] text-floodlight-400/80">
+              100 Cricket Legends
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-6 text-sm font-medium text-emerald-100/80 md:flex">
+          <a href="#legends" class="transition hover:text-floodlight-300">The 100 Legends</a>
+          <button onclick="filterByFeaturedBangladesh()" class="transition hover:text-floodlight-300">Bangladesh Icons</button>
+          <button onclick="replayStumpAnimation()" class="rounded-full border border-floodlight-400/35 bg-floodlight-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-floodlight-300 transition hover:bg-floodlight-400/20">
+            Replay Delivery
+          </button>
+        </nav>
+
+        <a href="#legends" class="rounded-full bg-gradient-to-r from-floodlight-400 to-floodlight-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-twilight-950 shadow-lg shadow-floodlight-500/20 transition hover:brightness-110 md:hidden">
+          Explore
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative overflow-hidden px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+
+        <!-- Hero Copy -->
+        <div class="animate-fade-up lg:col-span-6">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-floodlight-400/30 bg-floodlight-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-floodlight-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-crimson-500 shadow-[0_0_8px_#d92638]"></span>
+            Twilight Pitch Archive • Live Web Portraits
+          </div>
+
+          <h1 class="font-display text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+            <span class="gold-gradient-text">100 Legends</span><br />
+            <span class="text-white/95">of the Seam &amp; Spin</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-emerald-100/75 sm:text-lg">
+            A dreamy, floodlit tribute to cricket’s most devastating fast bowlers, swing maestros, and mystical spinners from every nation—featuring <span class="font-semibold text-floodlight-300">Mashrafe Mortaza</span>, <span class="font-semibold text-floodlight-300">Shakib Al Hasan</span>, <span class="font-semibold text-floodlight-300">Rubel Hossain</span>, <span class="font-semibold text-floodlight-300">Shahid Afridi</span>, and 96 icons worldwide.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#legends" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-floodlight-400 to-floodlight-500 px-7 py-3.5 text-sm font-bold text-twilight-950 shadow-[0_0_30px_rgba(245,200,107,0.3)] transition hover:scale-[1.02] hover:brightness-110">
+              <span>Explore the 100 Legends</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </a>
+
+            <button id="replayHeroBtn" onclick="replayStumpAnimation()" class="inline-flex items-center gap-2 rounded-full border border-emerald-200/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-emerald-50 backdrop-blur transition hover:border-floodlight-400/50 hover:bg-white/10">
+              <svg class="h-4 w-4 text-floodlight-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              <span>Bowl Again</span>
+            </button>
+          </div>
+
+          <!-- Quick Stats Bar -->
+          <div class="mt-9 grid grid-cols-3 gap-3 sm:max-w-lg">
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <div class="font-display text-2xl font-bold text-floodlight-300">100</div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-emerald-100/65">Iconic Bowlers</div>
+            </div>
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <div class="font-display text-2xl font-bold text-floodlight-300">12</div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-emerald-100/65">Nations</div>
+            </div>
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <div class="font-display text-2xl font-bold text-floodlight-300" id="statLoadedPhotos">Live</div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-emerald-100/65">Web Portraits</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dreamy Animated Illustration: Glowing Red Cricket Ball Shattering Wooden Stumps -->
+        <div class="lg:col-span-6">
+          <div class="glass relative overflow-hidden rounded-3xl p-2 sm:p-3">
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#041410] via-[#061e17] to-[#081a12]">
+              <canvas id="stumpCanvas" aria-label="Animated illustration of a glowing red cricket ball streaking across a twilight pitch and shattering wooden stumps"></canvas>
+
+              <!-- Subtle Overlay Caption -->
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-emerald-100/75">
+                <span class="rounded-full border border-white/10 bg-black/40 px-3 py-1 backdrop-blur">
+                  ⚡ Timber! Shattered Stumps
+                </span>
+                <span class="hidden rounded-full border border-floodlight-400/25 bg-black/40 px-3 py-1 text-floodlight-300 backdrop-blur sm:inline-block">
+                  Click “Bowl Again” to replay
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH CONTROLS -->
+    <section id="legends" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-floodlight-300/75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search Mashrafe, Shakib, Rubel, Afridi, country, or style..."
+              class="w-full rounded-2xl border border-emerald-200/15 bg-twilight-950/70 py-3 pl-11 pr-4 text-sm text-white placeholder-emerald-100/40 outline-none transition focus:border-floodlight-400/60 focus:ring-2 focus:ring-floodlight-400/20"
+            />
+          </div>
+
+          <!-- Style & Sort Selects -->
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="styleFilter" aria-label="Filter by bowling style" class="rounded-2xl border border-emerald-200/15 bg-twilight-950/80 px-4 py-3 text-sm text-emerald-50 outline-none transition focus:border-floodlight-400/60">
+              <option value="All">All Styles</option>
+              <option value="Fast">Fast / Pace</option>
+              <option value="Spin">Spin</option>
+              <option value="Swing">Swing</option>
+              <option value="All-Rounder">All-Rounder</option>
+            </select>
+
+            <select id="sortSelect" aria-label="Sort bowlers" class="rounded-2xl border border-emerald-200/15 bg-twilight-950/80 px-4 py-3 text-sm text-emerald-50 outline-none transition focus:border-floodlight-400/60">
+              <option value="rank">Sort: Legend Rank</option>
+              <option value="wickets">Sort: Career Wickets</option>
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="country">Sort: Country</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Country Filter Pills -->
+        <div id="countryPills" class="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Active Result Count -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-emerald-100/70">
+          <div id="resultCount">Showing 100 of 100 legends</div>
+          <button onclick="resetFilters()" class="font-medium text-floodlight-300 transition hover:underline">
+            Reset all filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOWLERS GRID -->
+    <main class="mx-auto max-w-7xl px-4 pb-24 pt-4 sm:px-6 lg:px-8">
+      <div id="bowlersGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-20 text-center">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-floodlight-400/30 bg-floodlight-400/10 text-2xl">
+          🏏
+        </div>
+        <h3 class="font-display text-xl font-bold text-floodlight-200">No bowlers matched your search</h3>
+        <p class="mt-2 text-sm text-emerald-100/65">Try clearing your filters or searching another legend.</p>
+        <button onclick="resetFilters()" class="mt-5 rounded-full bg-floodlight-400 px-6 py-2.5 text-sm font-bold text-twilight-950 transition hover:brightness-110">
+          Show All 100 Legends
+        </button>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-floodlight-400/15 bg-twilight-950/80 py-10 text-center text-xs text-emerald-100/60 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4">
+        <p class="font-display text-sm tracking-wider text-floodlight-300">100 Best Bowlers of the Cricket World</p>
+        <p class="mt-2">Real player portraits fetched live from the public Wikipedia REST API and cached locally for instant repeat viewing.</p>
+        <p class="mt-1 text-emerald-100/40">Crafted with a twilight emerald &amp; floodlight gold aesthetic.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="bowlerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="glass relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-floodlight-400/30 shadow-2xl">
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white transition hover:border-floodlight-400 hover:text-floodlight-300">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DATABASE: EXACTLY 100 REAL INTERNATIONAL CRICKET BOWLERS
+       Includes Mashrafe Mortaza, Shakib Al Hasan, Rubel Hossain (Bangladesh),
+       Shahid Afridi (Pakistan), and legends from all 12 nations.
+    ===================================================================== */
+    const COUNTRY_META = {
+      'Bangladesh':   { flag: '🇧🇩', grad: 'from-emerald-700 to-rose-700' },
+      'Pakistan':     { flag: '🇵🇰', grad: 'from-emerald-800 to-green-600' },
+      'India':        { flag: '🇮🇳', grad: 'from-blue-700 to-amber-600' },
+      'Australia':    { flag: '🇦🇺', grad: 'from-amber-500 to-emerald-800' },
+      'West Indies':  { flag: '🌴', grad: 'from-rose-900 to-amber-700' },
+      'England':      { flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', grad: 'from-blue-900 to-rose-700' },
+      'South Africa': { flag: '🇿🇦', grad: 'from-emerald-700 to-amber-500' },
+      'Sri Lanka':    { flag: '🇱🇰', grad: 'from-indigo-900 to-amber-600' },
+      'New Zealand':  { flag: '🇳🇿', grad: 'from-slate-800 to-slate-600' },
+      'Zimbabwe':     { flag: '🇿🇼', grad: 'from-red-700 to-amber-600' },
+      'Afghanistan':  { flag: '🇦🇫', grad: 'from-sky-700 to-rose-700' },
+      'Ireland':      { flag: '🇮🇪', grad: 'from-emerald-600 to-amber-500' },
+    };
+
+    const BOWLERS = [
+      // --- FEATURED BANGLADESH ICONS (9) ---
+      { rank: 1, name: 'Mashrafe Mortaza', wiki: 'Mashrafe_Mortaza', country: 'Bangladesh', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 390, span: '2001–2020', nickname: 'Narail Express', bio: 'The inspirational heartbeat of Bangladesh cricket and its highest ODI wicket-taker, famed for relentless seam discipline and fearless leadership.' },
+      { rank: 2, name: 'Shakib Al Hasan', wiki: 'Shakib_Al_Hasan', country: 'Bangladesh', style: 'All-Rounder', styleDetail: 'Left-arm Orthodox Spin', wickets: 712, span: '2006–2024', nickname: 'The Number One', bio: 'Arguably the greatest all-rounder of his era—a master of flight, drift, and match-winning breakthroughs across every format.' },
+      { rank: 3, name: 'Rubel Hossain', wiki: 'Rubel_Hossain', country: 'Bangladesh', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 237, span: '2009–2021', nickname: 'The Rocket', bio: 'Bangladesh’s slingy speedster who delivered iconic reverse-swing spells, immortalized by his unforgettable 2015 World Cup spell vs England.' },
+      { rank: 4, name: 'Muttiah Muralitharan', wiki: 'Muttiah_Muralitharan', country: 'Sri Lanka', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 1347, span: '1992–2011', nickname: 'The Magician', bio: 'The highest wicket-taker in international cricket history, mesmerizing batters with impossible turn and his lethal doosra.' },
+      { rank: 5, name: 'Shane Warne', wiki: 'Shane_Warne', country: 'Australia', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 1001, span: '1992–2007', nickname: 'King of Spin', bio: 'Revived the art of leg-spin with theater, drift, and the Ball of the Century, transforming every twilight session into magic.' },
+      { rank: 6, name: 'Wasim Akram', wiki: 'Wasim_Akram', country: 'Pakistan', style: 'Swing', styleDetail: 'Left-arm Fast', wickets: 916, span: '1984–2003', nickname: 'Sultan of Swing', bio: 'The ultimate left-arm artisan who bent the cricket ball at ferocious pace, inventing nightmares with late reverse swing.' },
+      { rank: 7, name: 'Shahid Afridi', wiki: 'Shahid_Afridi', country: 'Pakistan', style: 'All-Rounder', styleDetail: 'Right-arm Leg-Break', wickets: 541, span: '1996–2018', nickname: 'Boom Boom', bio: 'Electric leg-spinner and global fan favorite whose quick, skidding wrong’uns and fearless energy lit up every World Cup stage.' },
+      { rank: 8, name: 'Glenn McGrath', wiki: 'Glenn_McGrath', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 949, span: '1993–2007', nickname: 'Pigeon', bio: 'Metronomic precision personified—he turned the fourth-stump corridor into the most dreaded territory in cricket.' },
+      { rank: 9, name: 'James Anderson', wiki: 'James_Anderson', country: 'England', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 991, span: '2002–2024', nickname: 'Burnley Express', bio: 'The most prolific fast bowler in Test history, capable of painting late-swing masterpieces under floodlights and cloudy skies.' },
+      { rank: 10, name: 'Dale Steyn', wiki: 'Dale_Steyn', country: 'South Africa', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 699, span: '2004–2020', nickname: 'Steyn Gun', bio: 'Pure thunderbolt elegance—combining ferocious express pace with classical outswing at over 145 km/h.' },
+
+      { rank: 11, name: 'Malcolm Marshall', wiki: 'Malcolm_Marshall', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 533, span: '1978–1992', nickname: 'Maco', bio: 'Widely hailed as the most complete fast bowler ever, marrying blistering speed with a chess grandmaster’s cricket brain.' },
+      { rank: 12, name: 'Waqar Younis', wiki: 'Waqar_Younis', country: 'Pakistan', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 789, span: '1989–2003', nickname: 'Burewala Express', bio: 'Toe-crushing yorkers at terrifying speed; alongside Wasim Akram he formed the most feared pace duo in history.' },
+      { rank: 13, name: 'Anil Kumble', wiki: 'Anil_Kumble', country: 'India', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 956, span: '1990–2008', nickname: 'Jumbo', bio: 'Relentless accuracy, steep bounce, and indomitable heart—famous for taking all 10 wickets in a single Test innings.' },
+      { rank: 14, name: 'Curtly Ambrose', wiki: 'Curtly_Ambrose', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 630, span: '1988–2000', nickname: 'Big Bird', bio: 'Towering bounce and ice-cold intimidation; his 7/1 spell in Perth remains one of the greatest bursts of fast bowling.' },
+      { rank: 15, name: 'Jasprit Bumrah', wiki: 'Jasprit_Bumrah', country: 'India', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 440, span: '2016–Present', nickname: 'Boom', bio: 'A generational phenomenon whose slingy hyper-extension delivers unplayable yorkers across Tests, ODIs, and T20Is.' },
+      { rank: 16, name: 'Stuart Broad', wiki: 'Stuart_Broad', country: 'England', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 847, span: '2006–2023', nickname: 'Broady', bio: 'A born big-match performer whose 8/15 spell at Trent Bridge etched his name in Ashes folklore forever.' },
+      { rank: 17, name: 'Courtney Walsh', wiki: 'Courtney_Walsh', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 746, span: '1984–2001', nickname: 'Cuddy', bio: 'The first bowler to reach 500 Test wickets, celebrated for endurance, sportsmanship, and booming leg-cutters.' },
+      { rank: 18, name: 'Shoaib Akhtar', wiki: 'Shoaib_Akhtar', country: 'Pakistan', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 444, span: '1997–2011', nickname: 'Rawalpindi Express', bio: 'The fastest bowler ever recorded (161.3 km/h), bringing stadium-shaking theatre with every thunderous run-up.' },
+      { rank: 19, name: 'Imran Khan', wiki: 'Imran_Khan', country: 'Pakistan', style: 'All-Rounder', styleDetail: 'Right-arm Fast', wickets: 544, span: '1971–1992', nickname: 'The Skipper', bio: 'Charismatic leader and pioneer of reverse swing who steered Pakistan to the 1992 World Cup crown.' },
+      { rank: 20, name: 'Richard Hadlee', wiki: 'Richard_Hadlee', country: 'New Zealand', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 589, span: '1973–1990', nickname: 'Paddles', bio: 'A one-man bowling attack for New Zealand whose classical seam movement carried them to historic Test triumphs.' },
+
+      { rank: 21, name: 'Ravichandran Ashwin', wiki: 'Ravichandran_Ashwin', country: 'India', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 765, span: '2010–2024', nickname: 'Ash', bio: 'A cerebral spin scientist armed with carrom balls, subtle variations, and unmatched mastery of home conditions.' },
+      { rank: 22, name: 'Dennis Lillee', wiki: 'Dennis_Lillee', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 458, span: '1971–1984', nickname: 'DK', bio: 'The quintessential textbook fast bowler—fierce, charismatic, and relentless in his pursuit of the outside edge.' },
+      { rank: 23, name: 'Kapil Dev', wiki: 'Kapil_Dev', country: 'India', style: 'All-Rounder', styleDetail: 'Right-arm Fast-Medium', wickets: 687, span: '1978–1994', nickname: 'Haryana Hurricane', bio: 'India’s iconic 1983 World Cup captain whose joyful leap at the crease produced lethal outswingers.' },
+      { rank: 24, name: 'Lasith Malinga', wiki: 'Lasith_Malinga', country: 'Sri Lanka', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 546, span: '2004–2020', nickname: 'Slinga Malinga', bio: 'Master of the death-overs yorker and four-in-four World Cup wizardry with an unmistakable round-arm action.' },
+      { rank: 25, name: 'Allan Donald', wiki: 'Allan_Donald', country: 'South Africa', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 602, span: '1991–2003', nickname: 'White Lightning', bio: 'Explosive pace and graceful aggression that spearhead South Africa’s return to world cricket.' },
+      { rank: 26, name: 'Shaun Pollock', wiki: 'Shaun_Pollock', country: 'South Africa', style: 'All-Rounder', styleDetail: 'Right-arm Fast-Medium', wickets: 829, span: '1995–2008', nickname: 'Polly', bio: 'Relentless seam accuracy and unmatched economy, suffocating batters ball after immaculate ball.' },
+      { rank: 27, name: 'Michael Holding', wiki: 'Michael_Holding', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 391, span: '1975–1987', nickname: 'Whispering Death', bio: 'Gliding silently to the crease before unleashing frightening pace—his Over of the Century to Boycott is legend.' },
+      { rank: 28, name: 'Mustafizur Rahman', wiki: 'Mustafizur_Rahman', country: 'Bangladesh', style: 'Fast', styleDetail: 'Left-arm Fast-Medium', wickets: 350, span: '2015–Present', nickname: 'The Fizz', bio: 'Bangladesh’s cutter magician whose deceptive off-cutters and death-over coolness baffled batters globally.' },
+      { rank: 29, name: 'Rashid Khan', wiki: 'Rashid_Khan_(cricketer)', country: 'Afghanistan', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 395, span: '2015–Present', nickname: 'The Phenom', bio: 'Afghanistan’s global superstar who transformed T20 and ODI spin with rapid-fire googlies and boundless passion.' },
+      { rank: 30, name: 'Chaminda Vaas', wiki: 'Chaminda_Vaas', country: 'Sri Lanka', style: 'Swing', styleDetail: 'Left-arm Fast-Medium', wickets: 761, span: '1994–2009', nickname: 'Vaasy', bio: 'Sri Lanka’s greatest left-arm pacer, famous for swinging the new ball both ways on unresponsive pitches.' },
+
+      { rank: 31, name: 'Joel Garner', wiki: 'Joel_Garner', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 405, span: '1977–1987', nickname: 'Big Bird', bio: 'At 6’8”, Garner released yorkers from the clouds, making him nearly impossible to hit in ODI cricket.' },
+      { rank: 32, name: 'Brett Lee', wiki: 'Brett_Lee', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 718, span: '1999–2012', nickname: 'Binga', bio: 'Pure electric joy at 155+ km/h, delivering searing yorkers and dazzling smiles under stadium lights.' },
+      { rank: 33, name: 'Mitchell Starc', wiki: 'Mitchell_Starc', country: 'Australia', style: 'Fast', styleDetail: 'Left-arm Fast', wickets: 690, span: '2010–Present', nickname: 'Starcy', bio: 'A World Cup colossus whose scorching left-arm inswinging yorkers shatter stumps in the very first over.' },
+      { rank: 34, name: 'Harbhajan Singh', wiki: 'Harbhajan_Singh', country: 'India', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 711, span: '1998–2016', nickname: 'The Turbanator', bio: 'Fiery off-spinner who delivered India’s first Test hat-trick and defined an unforgettable era of Test battles.' },
+      { rank: 35, name: 'Zaheer Khan', wiki: 'Zaheer_Khan', country: 'India', style: 'Swing', styleDetail: 'Left-arm Fast-Medium', wickets: 610, span: '2000–2014', nickname: 'Zak', bio: 'India’s thinking bowler and master of the knuckleball and reverse swing, pivotal to the 2011 World Cup triumph.' },
+      { rank: 36, name: 'Rangana Herath', wiki: 'Rangana_Herath', country: 'Sri Lanka', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 525, span: '1999–2018', nickname: 'The Maestro', bio: 'The most successful left-arm Test spinner of all time, weaving subtle traps with classic flight and arm-balls.' },
+      { rank: 37, name: 'Kagiso Rabada', wiki: 'Kagiso_Rabada', country: 'South Africa', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 540, span: '2014–Present', nickname: 'KG', bio: 'Explosive, rhythmic, and relentless—owner of one of the finest strike rates in modern Test cricket.' },
+      { rank: 38, name: 'Pat Cummins', wiki: 'Pat_Cummins', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 485, span: '2011–Present', nickname: 'Cummo', bio: 'Ice-cool leader with a lethal high-arm seam action who led Australia to World Cup and WTC glory.' },
+      { rank: 39, name: 'Andy Roberts', wiki: 'Andy_Roberts_(cricketer)', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 289, span: '1974–1983', nickname: 'Hitman', bio: 'The quiet architect of the West Indies fast-bowling quartet, famous for his deceptive two-speed bouncer.' },
+      { rank: 40, name: 'Ian Botham', wiki: 'Ian_Botham', country: 'England', style: 'All-Rounder', styleDetail: 'Right-arm Fast-Medium', wickets: 528, span: '1976–1992', nickname: 'Beefy', bio: 'England’s roaring talisman who swung the red ball prodigiously and conjured miracle spells in the Ashes.' },
+
+      { rank: 41, name: 'Sydney Barnes', wiki: 'Sydney_Barnes', country: 'England', style: 'Fast', styleDetail: 'Right-arm Medium-Fast', wickets: 189, span: '1901–1914', nickname: 'Syd', bio: 'Statistically unmatched—averaged 16.43 across 27 Tests with wizardly spin and swing at medium-fast pace.' },
+      { rank: 42, name: 'Ravindra Jadeja', wiki: 'Ravindra_Jadeja', country: 'India', style: 'All-Rounder', styleDetail: 'Left-arm Orthodox Spin', wickets: 590, span: '2009–Present', nickname: 'Sir Jadeja', bio: 'Darting accuracy that turns the ball sharply out of the rough, paired with lightning-fast fielding.' },
+      { rank: 43, name: 'Trent Boult', wiki: 'Trent_Boult', country: 'New Zealand', style: 'Swing', styleDetail: 'Left-arm Fast-Medium', wickets: 611, span: '2011–2024', nickname: 'El Boulto', bio: 'A painter of hooping new-ball inswingers under twilight skies, spearheading New Zealand’s golden era.' },
+      { rank: 44, name: 'Tim Southee', wiki: 'Tim_Southee', country: 'New Zealand', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 770, span: '2008–2024', nickname: 'Camel', bio: 'Classical seam presentation and outswing mastery across all three formats for the Black Caps.' },
+      { rank: 45, name: 'Saqlain Mushtaq', wiki: 'Saqlain_Mushtaq', country: 'Pakistan', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 496, span: '1995–2004', nickname: 'Inventor of Doosra', bio: 'Revolutionized off-spin by inventing the doosra, reaching 100 and 200 ODI wickets in blistering time.' },
+      { rank: 46, name: 'Abdul Qadir', wiki: 'Abdul_Qadir_(cricketer)', country: 'Pakistan', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 368, span: '1977–1993', nickname: 'Dancing Wizard', bio: 'Kept wrist-spin alive during the pace-dominated 1980s, inspiring Shane Warne and generations to come.' },
+      { rank: 47, name: 'Shaheen Afridi', wiki: 'Shaheen_Afridi', country: 'Pakistan', style: 'Fast', styleDetail: 'Left-arm Fast', wickets: 325, span: '2018–Present', nickname: 'The Eagle', bio: 'Soaring left-arm pace and devastating first-over yorkers that immediately awaken stadium crowds.' },
+      { rank: 48, name: 'Mohammed Shami', wiki: 'Mohammed_Shami', country: 'India', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 450, span: '2013–Present', nickname: 'Lala', bio: 'Possesses arguably the most upright, hypnotic seam position in modern cricket—lethal in World Cups.' },
+      { rank: 49, name: 'Nathan Lyon', wiki: 'Nathan_Lyon', country: 'Australia', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 560, span: '2011–Present', nickname: 'Garry / GOAT', bio: 'Australia’s greatest finger-spinner, generating overspin and bounce on even the hardest decks.' },
+      { rank: 50, name: 'Makhaya Ntini', wiki: 'Makhaya_Ntini', country: 'South Africa', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 662, span: '1998–2011', nickname: 'Mdingi Express', bio: 'Boundless energy, iconic wide-angle seamers, and a historic trailblazer for South African cricket.' },
+
+      { rank: 51, name: 'Daniel Vettori', wiki: 'Daniel_Vettori', country: 'New Zealand', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 705, span: '1997–2015', nickname: 'Harry Potter', bio: 'Clever flight, subtle arm-balls, and calm captaincy—New Zealand’s finest ever left-arm spinner.' },
+      { rank: 52, name: 'Mitchell Johnson', wiki: 'Mitchell_Johnson_(cricketer)', country: 'Australia', style: 'Fast', styleDetail: 'Left-arm Fast', wickets: 590, span: '2005–2015', nickname: 'Mitch', bio: 'His terrifying 2013–14 Ashes rampage with snarling mustache and 150 km/h bouncers is unforgettable.' },
+      { rank: 53, name: 'Josh Hazlewood', wiki: 'Josh_Hazlewood', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 495, span: '2010–Present', nickname: 'Hoff', bio: 'The spiritual heir to Glenn McGrath, probing relentlessly with immaculate line and steep bounce.' },
+      { rank: 54, name: 'Fred Trueman', wiki: 'Fred_Trueman', country: 'England', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 307, span: '1952–1965', nickname: 'Fiery Fred', bio: 'The first man to capture 300 Test wickets—fierce, witty, and lethal with the moving red ball.' },
+      { rank: 55, name: 'Jeff Thomson', wiki: 'Jeff_Thomson', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 255, span: '1972–1985', nickname: 'Thommo', bio: 'Slingshot fury from the sandpit—one of the genuinely fastest bowlers to ever terrorize batters.' },
+      { rank: 56, name: 'Bill O\'Reilly', wiki: 'Bill_O%27Reilly_(cricketer)', country: 'Australia', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 144, span: '1932–1946', nickname: 'Tiger', bio: 'Don Bradman called him the greatest bowler he ever saw—combining pace, hostility, and wrist-spin.' },
+      { rank: 57, name: 'Clarrie Grimmett', wiki: 'Clarrie_Grimmett', country: 'Australia', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 216, span: '1925–1936', nickname: 'Gnome', bio: 'Master inventor of the flipper and the first cricketer in history to reach 200 Test wickets.' },
+      { rank: 58, name: 'Jim Laker', wiki: 'Jim_Laker', country: 'England', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 193, span: '1948–1959', nickname: 'Laker of Old Trafford', bio: 'Immortalized forever by taking 19 wickets in a single Test match against Australia in 1956.' },
+      { rank: 59, name: 'Bob Willis', wiki: 'Bob_Willis', country: 'England', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 405, span: '1971–1984', nickname: 'Goose', bio: 'Iconic sweeping run-up whose 8/43 at Headingley in 1981 sealed one of cricket’s greatest miracles.' },
+      { rank: 60, name: 'Derek Underwood', wiki: 'Derek_Underwood', country: 'England', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 329, span: '1966–1982', nickname: 'Deadly', bio: 'Bowled at brisk medium-spin pace with pinpoint accuracy, devastating on uncovered English pitches.' },
+
+      { rank: 61, name: 'Graeme Swann', wiki: 'Graeme_Swann', country: 'England', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 410, span: '2000–2013', nickname: 'Swanny', bio: 'Generous flight, sharp drift, and infectious charisma—England’s best off-spinner of the modern era.' },
+      { rank: 62, name: 'Shane Bond', wiki: 'Shane_Bond', country: 'New Zealand', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 259, span: '2001–2010', nickname: '007', bio: 'Blistering speed and classical outswing—his astonishing strike rate still haunts Australian batters.' },
+      { rank: 63, name: 'Lance Gibbs', wiki: 'Lance_Gibbs', country: 'West Indies', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 312, span: '1958–1976', nickname: 'Gibbsy', bio: 'The first spinner to claim 300 Test wickets, proving West Indies could conquer with guile as well as fire.' },
+      { rank: 64, name: 'Colin Croft', wiki: 'Colin_Croft', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 155, span: '1977–1982', nickname: 'Crofty', bio: 'Uncompromising angle from wide of the crease and fierce intimidation during the West Indies’ golden age.' },
+      { rank: 65, name: 'Ian Bishop', wiki: 'Ian_Bishop_(cricketer)', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 279, span: '1988–1998', nickname: 'Bish', bio: 'Graceful express outswing bowler whose soaring talent shone brightly before becoming a legendary voice of cricket.' },
+      { rank: 66, name: 'Saeed Ajmal', wiki: 'Saeed_Ajmal', country: 'Pakistan', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 447, span: '2008–2015', nickname: 'The Magician', bio: 'Dominated all three formats with a bewildering doosra and fearless flight in the UAE twilight.' },
+      { rank: 67, name: 'Umar Gul', wiki: 'Umar_Gul', country: 'Pakistan', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 427, span: '2003–2016', nickname: 'Guldozer', bio: 'Pioneer of T20 death-bowling reverse swing, steering Pakistan to the 2009 World T20 trophy.' },
+      { rank: 68, name: 'Mohammad Asif', wiki: 'Mohammad_Asif_(cricketer)', country: 'Pakistan', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 165, span: '2005–2010', nickname: 'The Magician', bio: 'Blessed with surreal seam movement both ways off the pitch, widely praised by greats as unplayable.' },
+      { rank: 69, name: 'Fazal Mahmood', wiki: 'Fazal_Mahmood', country: 'Pakistan', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 139, span: '1952–1962', nickname: 'Oval Hero', bio: 'Pakistan’s first bowling hero, whose leg-cutters conquered England at The Oval in 1954.' },
+      { rank: 70, name: 'Mohammad Amir', wiki: 'Mohammad_Amir', country: 'Pakistan', style: 'Swing', styleDetail: 'Left-arm Fast', wickets: 271, span: '2009–2024', nickname: 'The Prodigy', bio: 'Electric left-arm swing bowler, famous for dismantling India’s top order in the 2017 Champions Trophy final.' },
+
+      { rank: 71, name: 'Javagal Srinath', wiki: 'Javagal_Srinath', country: 'India', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 551, span: '1991–2003', nickname: 'Mysore Express', bio: 'Carried India’s fast-bowling mantle through the 1990s with genuine pace and sharp off-cutters.' },
+      { rank: 72, name: 'Bishan Singh Bedi', wiki: 'Bishan_Singh_Bedi', country: 'India', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 273, span: '1966–1979', nickname: 'Bish', bio: 'Pure poetry in motion—part of India’s iconic spin quartet with silent, rhythmic grace.' },
+      { rank: 73, name: 'Bhagwat Chandrasekhar', wiki: 'B._S._Chandrasekhar', country: 'India', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 242, span: '1964–1979', nickname: 'Chandra', bio: 'Overcame polio to become a devastating fastish leg-spinner, inspiring historic wins in England and Australia.' },
+      { rank: 74, name: 'Bhuvneshwar Kumar', wiki: 'Bhuvneshwar_Kumar', country: 'India', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 294, span: '2012–Present', nickname: 'Bhuvi', bio: 'A maestro of late outswing and knuckleballs who makes the new white ball dance under floodlights.' },
+      { rank: 75, name: 'Jason Gillespie', wiki: 'Jason_Gillespie', country: 'Australia', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 402, span: '1996–2006', nickname: 'Dizzy', bio: 'The unsung pillar of Australia’s golden pace attack, hitting the deck hard with relentless seam movement.' },
+      { rank: 76, name: 'Morne Morkel', wiki: 'Morne_Morkel', country: 'South Africa', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 544, span: '2006–2018', nickname: 'Giraffe', bio: 'Towering bounce from 6’5”, making life fiercely uncomfortable for top-order batters worldwide.' },
+      { rank: 77, name: 'Vernon Philander', wiki: 'Vernon_Philander', country: 'South Africa', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 269, span: '2007–2020', nickname: 'Big Vern', bio: 'Sniper-like seam accuracy that produced the fastest rise to 50 Test wickets in over a century.' },
+      { rank: 78, name: 'Imran Tahir', wiki: 'Imran_Tahir', country: 'South Africa', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 293, span: '2011–2019', nickname: 'The Sprinter', bio: 'Dazzling leg-spinners followed by joyous, full-field celebratory sprints that electrified crowds.' },
+      { rank: 79, name: 'Hugh Tayfield', wiki: 'Hugh_Tayfield', country: 'South Africa', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 170, span: '1949–1960', nickname: 'Toey', bio: 'Mischievously accurate off-spinner famous for bowling 137 consecutive dot balls in Test cricket.' },
+      { rank: 80, name: 'Jofra Archer', wiki: 'Jofra_Archer', country: 'England', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 120, span: '2019–Present', nickname: 'Jof', bio: 'Effortless 150 km/h thunderbolts and ice-cold nerves in the 2019 World Cup Super Over final.' },
+
+      { rank: 81, name: 'Darren Gough', wiki: 'Darren_Gough', country: 'England', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 467, span: '1994–2006', nickname: 'Dazzler', bio: 'England’s beloved reverse-swing showman of the late 1990s with booming yorkers and boundless heart.' },
+      { rank: 82, name: 'Kemar Roach', wiki: 'Kemar_Roach', country: 'West Indies', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 400, span: '2009–Present', nickname: 'Roachy', bio: 'Skiddy pace turned into crafted seam mastery, leading the modern West Indies Test attack.' },
+      { rank: 83, name: 'Sunil Narine', wiki: 'Sunil_Narine', country: 'West Indies', style: 'Spin', styleDetail: 'Right-arm Off-Break', wickets: 165, span: '2011–2019', nickname: 'Mystery Man', bio: 'Redefined modern mystery spin with carrom balls, knuckleballs, and unmatched economy rates.' },
+      { rank: 84, name: 'Ajantha Mendis', wiki: 'Ajantha_Mendis', country: 'Sri Lanka', style: 'Spin', styleDetail: 'Right-arm Mystery Spin', wickets: 288, span: '2008–2015', nickname: 'Mystery Mendis', bio: 'Burst onto the world stage with the carrom ball, setting records for fastest 50 ODI wickets.' },
+      { rank: 85, name: 'Wanindu Hasaranga', wiki: 'Wanindu_Hasaranga', country: 'Sri Lanka', style: 'Spin', styleDetail: 'Right-arm Leg-Break', wickets: 225, span: '2017–Present', nickname: 'Wani', bio: 'Sri Lanka’s modern white-ball wizard, tearing through lineups with razor-sharp googlies.' },
+      { rank: 86, name: 'Suranga Lakmal', wiki: 'Suranga_Lakmal', country: 'Sri Lanka', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 288, span: '2009–2022', nickname: 'Laka', bio: 'Tireless workhorse and seam bowler who led Sri Lanka to famous away victories in South Africa.' },
+      { rank: 87, name: 'Neil Wagner', wiki: 'Neil_Wagner', country: 'New Zealand', style: 'Fast', styleDetail: 'Left-arm Fast-Medium', wickets: 260, span: '2012–2024', nickname: 'Wags', bio: 'Pure grit and heart, pioneering the relentless short-ball barrage that broke the toughest batting orders.' },
+      { rank: 88, name: 'Chris Cairns', wiki: 'Chris_Cairns', country: 'New Zealand', style: 'All-Rounder', styleDetail: 'Right-arm Fast-Medium', wickets: 420, span: '1989–2006', nickname: 'Cairnsy', bio: 'Powerful pace bowler known for his devastating slower ball and match-turning spells.' },
+      { rank: 89, name: 'Heath Streak', wiki: 'Heath_Streak', country: 'Zimbabwe', style: 'All-Rounder', styleDetail: 'Right-arm Fast-Medium', wickets: 455, span: '1993–2005', nickname: 'Streaky', bio: 'Zimbabwe’s greatest ever bowler—tireless, skillful, and the soul of his nation’s golden era.' },
+      { rank: 90, name: 'Blessing Muzarabani', wiki: 'Blessing_Muzarabani', country: 'Zimbabwe', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 145, span: '2017–Present', nickname: 'Tall Man', bio: 'Towering bounce and seam movement, spearheading Zimbabwe’s modern resurgence with fire.' },
+
+      { rank: 91, name: 'Raymond Price', wiki: 'Ray_Price_(cricketer)', country: 'Zimbabwe', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 185, span: '1999–2013', nickname: 'Pricey', bio: 'Fierce competitor who bowled tight, hypnotic left-arm spin straight at the stumps.' },
+      { rank: 92, name: 'Mujeeb Ur Rahman', wiki: 'Mujeeb_Ur_Rahman', country: 'Afghanistan', style: 'Spin', styleDetail: 'Right-arm Mystery Spin', wickets: 165, span: '2017–Present', nickname: 'Powerplay King', bio: 'A teenage prodigy who mastered the new-ball carrom ball to silence opening batters worldwide.' },
+      { rank: 93, name: 'Mohammad Nabi', wiki: 'Mohammad_Nabi', country: 'Afghanistan', style: 'All-Rounder', styleDetail: 'Right-arm Off-Break', wickets: 265, span: '2009–Present', nickname: 'The President', bio: 'Afghanistan’s wise, economical off-spinner and pioneer who guided them into cricket’s elite.' },
+      { rank: 94, name: 'Tim Murtagh', wiki: 'Tim_Murtagh', country: 'Ireland', style: 'Swing', styleDetail: 'Right-arm Fast-Medium', wickets: 103, span: '2012–2019', nickname: 'Dial M', bio: 'Ireland’s Lord’s hero who ripped through England with a dream 5/13 spell in 2019.' },
+      { rank: 95, name: 'Mark Adair', wiki: 'Mark_Adair', country: 'Ireland', style: 'Fast', styleDetail: 'Right-arm Fast-Medium', wickets: 185, span: '2019–Present', nickname: 'Sparky', bio: 'Aggressive swing and death-bowling composure leading Ireland’s new generation.' },
+      { rank: 96, name: 'Abdur Razzak', wiki: 'Abdur_Razzak_(cricketer)', country: 'Bangladesh', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 279, span: '2004–2018', nickname: 'Raj', bio: 'The first Bangladeshi bowler to take 200 ODI wickets, prized for his darting arm-balls and calm control.' },
+      { rank: 97, name: 'Taskin Ahmed', wiki: 'Taskin_Ahmed', country: 'Bangladesh', style: 'Fast', styleDetail: 'Right-arm Fast', wickets: 230, span: '2014–Present', nickname: 'Taskin', bio: 'Transformed into Bangladesh’s express pace spearhead with steep bounce and late swing.' },
+      { rank: 98, name: 'Mehidy Hasan Miraz', wiki: 'Mehidy_Hasan_Miraz', country: 'Bangladesh', style: 'All-Rounder', styleDetail: 'Right-arm Off-Break', wickets: 300, span: '2016–Present', nickname: 'Miraz', bio: 'Tireless off-spinner and big-match fighter, famous for his dream debut series against England.' },
+      { rank: 99, name: 'Taijul Islam', wiki: 'Taijul_Islam', country: 'Bangladesh', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 235, span: '2014–Present', nickname: 'Taijul', bio: 'Bangladesh’s relentless Test match workhorse with immaculate rhythm and classical turn.' },
+      { rank: 100, name: 'Mohammad Rafique', wiki: 'Mohammad_Rafique_(cricketer)', country: 'Bangladesh', style: 'Spin', styleDetail: 'Left-arm Orthodox Spin', wickets: 225, span: '1995–2008', nickname: 'Rafique Bhai', bio: 'Bangladesh’s beloved pioneer and first bowler to reach 100 Test wickets, bowling with heart and guile.' }
+    ];
+
+    /* =====================================================================
+       2. STATE & WIKIPEDIA PHOTO CACHE
+    ===================================================================== */
+    const CACHE_KEY = 'cricket_bowlers_img_cache_v1';
+    let photoCache = {};
+    try {
+      photoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+    } catch (e) {
+      photoCache = {};
+    }
+
+    let activeCountry = 'All';
+    let activeStyle = 'All';
+    let searchQuery = '';
+    let sortBy = 'rank';
+    let loadedPhotoCount = 0;
+
+    // Fetch real bowler portrait from public Wikipedia REST API
+    async function fetchWikiPortrait(wikiTitle) {
+      if (photoCache[wikiTitle] !== undefined) {
+        return photoCache[wikiTitle];
+      }
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`);
+        if (!res.ok) throw new Error('Wiki fetch failed');
+        const data = await res.json();
+        const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || null;
+        photoCache[wikiTitle] = url;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(photoCache)); } catch (_) {}
+        return url;
+      } catch (err) {
+        photoCache[wikiTitle] = null;
+        return null;
+      }
+    }
+
+    // Helper: initials for graceful fallback
+    function getInitials(name) {
+      return name.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase();
+    }
+
+    // Update live loaded portrait counter
+    function updateLoadedStat() {
+      const el = document.getElementById('statLoadedPhotos');
+      if (!el) return;
+      const count = Object.values(photoCache).filter(Boolean).length;
+      el.textContent = count > 0 ? `${count}/100` : 'Live';
+    }
+
+    // IntersectionObserver for lazy-loading real portraits
+    const imgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const container = entry.target;
+        const wikiTitle = container.dataset.wiki;
+        imgObserver.unobserve(container);
+        if (!wikiTitle) return;
+
+        fetchWikiPortrait(wikiTitle).then(url => {
+          if (url) {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = container.dataset.name || 'Cricket bowler portrait';
+            img.loading = 'lazy';
+            img.className = 'h-full w-full object-cover object-top opacity-0 transition-opacity duration-700';
+            img.onload = () => {
+              img.classList.remove('opacity-0');
+              updateLoadedStat();
+            };
+            img.onerror = () => img.remove();
+            container.appendChild(img);
+            const fallback = container.querySelector('.portrait-fallback');
+            if (fallback) fallback.style.opacity = '0.18';
+          }
+        });
+      });
+    }, { rootMargin: '220px 0px' });
+
+    /* =====================================================================
+       3. RENDER COUNTRY PILLS & BOWLER CARDS
+    ===================================================================== */
+    function renderCountryPills() {
+      const container = document.getElementById('countryPills');
+      const counts = { All: BOWLERS.length };
+      BOWLERS.forEach(b => {
+        counts[b.country] = (counts[b.country] || 0) + 1;
+      });
+
+      const countries = ['All', 'Bangladesh', 'Pakistan', 'India', 'Australia', 'England', 'West Indies', 'South Africa', 'Sri Lanka', 'New Zealand', 'Afghanistan', 'Zimbabwe', 'Ireland'];
+
+      container.innerHTML = countries.map(country => {
+        const isActive = activeCountry === country;
+        const flag = country === 'All' ? '🌍' : (COUNTRY_META[country]?.flag || '🏏');
+        return `
+          <button
+            onclick="setCountryFilter('${country.replace(/'/g, "\\'")}')"
+            class="flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+              isActive
+                ? 'border-floodlight-400 bg-floodlight-400 text-twilight-950 shadow-md shadow-floodlight-400/20'
+                : 'border-white/15 bg-white/5 text-emerald-100/80 hover:border-floodlight-400/40 hover:text-floodlight-200'
+            }"
+          >
+            <span>${flag}</span>
+            <span>${country}</span>
+            <span class="${isActive ? 'text-twilight-950/70' : 'text-emerald-100/45'}">(${counts[country] || 0})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredBowlers() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = BOWLERS.filter(b => {
+        const matchCountry = activeCountry === 'All' || b.country === activeCountry;
+        const matchStyle = activeStyle === 'All' || b.style === activeStyle;
+        const matchQuery = !q ||
+          b.name.toLowerCase().includes(q) ||
+          b.country.toLowerCase().includes(q) ||
+          b.style.toLowerCase().includes(q) ||
+          b.styleDetail.toLowerCase().includes(q) ||
+          b.nickname.toLowerCase().includes(q);
+        return matchCountry && matchStyle && matchQuery;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'wickets') return b.wickets - a.wickets;
+        if (sortBy === 'name') return a.name.localeCompare(b.name);
+        if (sortBy === 'country') return a.country.localeCompare(b.country) || a.rank - b.rank;
+        return a.rank - b.rank;
+      });
+      return list;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('bowlersGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultCount');
+      const filtered = getFilteredBowlers();
+
+      countEl.textContent = `Showing ${filtered.length} of ${BOWLERS.length} legends`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(b => {
+        const meta = COUNTRY_META[b.country] || { flag: '🏏', grad: 'from-emerald-800 to-teal-900' };
+        const cachedUrl = photoCache[b.wiki];
+        return `
+          <article
+            onclick="openModal(${b.rank})"
+            class="glass-card group cursor-pointer overflow-hidden rounded-3xl flex flex-col"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${b.rank});}"
+          >
+            <!-- Portrait Frame -->
+            <div class="relative aspect-[4/4.3] w-full overflow-hidden bg-gradient-to-br ${meta.grad}">
+              <!-- Dreamy Fallback Layer -->
+              <div class="portrait-fallback absolute inset-0 flex flex-col items-center justify-center p-4 text-center transition-opacity duration-500 ${cachedUrl ? 'opacity-20' : 'opacity-100'}">
+                <div class="flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-black/25 font-display text-2xl font-bold text-floodlight-100 shadow-lg">
+                  ${getInitials(b.name)}
+                </div>
+                <span class="mt-3 text-[11px] font-medium uppercase tracking-widest text-white/75">${b.country}</span>
+              </div>
+
+              <!-- Lazy Photo Anchor -->
+              <div
+                class="wiki-photo-slot absolute inset-0"
+                data-wiki="${b.wiki}"
+                data-name="${b.name}"
+              >
+                ${cachedUrl ? `<img src="${cachedUrl}" alt="${b.name}" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />` : ''}
+              </div>
+
+              <!-- Atmospheric Vignette -->
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-twilight-950 via-twilight-950/20 to-transparent"></div>
+
+              <!-- Rank Badge -->
+              <div class="absolute left-3 top-3 rounded-full border border-floodlight-400/40 bg-black/55 px-2.5 py-1 font-display text-xs font-bold text-floodlight-300 backdrop-blur">
+                #${b.rank}
+              </div>
+
+              <!-- Country Badge -->
+              <div class="absolute right-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-xs backdrop-blur" title="${b.country}">
+                ${meta.flag}
+              </div>
+
+              <!-- Bottom Overlay Nickname -->
+              <div class="absolute bottom-3 left-3 right-3">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-floodlight-300/90">
+                  “${b.nickname}”
+                </div>
+                <h3 class="mt-0.5 font-display text-lg font-bold leading-snug text-white group-hover:text-floodlight-200 transition">
+                  ${b.name}
+                </h3>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="flex flex-1 flex-col justify-between p-4">
+              <div class="flex items-center justify-between gap-2 text-xs text-emerald-100/75">
+                <span class="truncate font-medium">${b.styleDetail}</span>
+                <span class="shrink-0 rounded-full border border-floodlight-400/25 bg-floodlight-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-floodlight-300">
+                  ${b.style}
+                </span>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-100/50">Int’l Wickets</div>
+                  <div class="font-display text-lg font-bold text-floodlight-300">${b.wickets.toLocaleString()}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-100/50">Era</div>
+                  <div class="text-xs font-medium text-emerald-50/85">${b.span}</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Observe any uncached photo slots
+      document.querySelectorAll('.wiki-photo-slot').forEach(slot => {
+        if (!photoCache[slot.dataset.wiki]) {
+          imgObserver.observe(slot);
+        }
+      });
+    }
+
+    /* =====================================================================
+       4. FILTERS & MODAL
+    ===================================================================== */
+    function setCountryFilter(country) {
+      activeCountry = country;
+      renderCountryPills();
+      renderGrid();
+    }
+
+    function filterByFeaturedBangladesh() {
+      activeCountry = 'Bangladesh';
+      activeStyle = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('styleFilter').value = 'All';
+      renderCountryPills();
+      renderGrid();
+      document.getElementById('legends').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      activeCountry = 'All';
+      activeStyle = 'All';
+      searchQuery = '';
+      sortBy = 'rank';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('styleFilter').value = 'All';
+      document.getElementById('sortSelect').value = 'rank';
+      renderCountryPills();
+      renderGrid();
+    }
+
+    function openModal(rank) {
+      const b = BOWLERS.find(x => x.rank === rank);
+      if (!b) return;
+      const meta = COUNTRY_META[b.country] || { flag: '🏏', grad: 'from-emerald-800 to-teal-900' };
+      const cachedUrl = photoCache[b.wiki];
+
+      const modal = document.getElementById('bowlerModal');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12">
+          <!-- Left Portrait -->
+          <div class="relative aspect-[4/4] w-full overflow-hidden bg-gradient-to-br ${meta.grad} sm:col-span-5 sm:aspect-auto sm:min-h-[360px]">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="flex h-24 w-24 items-center justify-center rounded-full border border-white/25 bg-black/25 font-display text-3xl font-bold text-floodlight-100">
+                ${getInitials(b.name)}
+              </div>
+            </div>
+            ${cachedUrl ? `<img id="modalImg" src="${cachedUrl}" alt="${b.name}" class="absolute inset-0 h-full w-full object-cover object-top" />` : `<div id="modalImgSlot" class="absolute inset-0"></div>`}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 rounded-full border border-floodlight-400/40 bg-black/60 px-3 py-1 font-display text-xs font-bold text-floodlight-300 backdrop-blur">
+              Legend #${b.rank}
+            </div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-floodlight-300">
+                <span>${meta.flag} ${b.country}</span>
+                <span class="text-white/30">•</span>
+                <span>${b.span}</span>
+              </div>
+
+              <h2 id="modalName" class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                ${b.name}
+              </h2>
+              <p class="mt-1 text-sm italic text-floodlight-300/90">“${b.nickname}”</p>
+
+              <p class="mt-4 text-sm leading-relaxed text-emerald-50/85">
+                ${b.bio}
+              </p>
+
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-100/55">Career Wickets</div>
+                  <div class="mt-1 font-display text-2xl font-bold text-floodlight-300">${b.wickets.toLocaleString()}</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-100/55">Bowling Style</div>
+                  <div class="mt-1 text-sm font-semibold text-white">${b.styleDetail}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+              <button onclick="closeModal(); replayStumpAnimation(); window.scrollTo({top:0, behavior:'smooth'});" class="rounded-full bg-gradient-to-r from-floodlight-400 to-floodlight-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-twilight-950 transition hover:brightness-110">
+                ⚡ Replay Shattered Stumps
+              </button>
+              <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(b.wiki)}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-semibold text-emerald-50 transition hover:border-floodlight-400/50">
+                Wikipedia Profile ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Ensure portrait loads in modal if not cached yet
+      if (!cachedUrl) {
+        fetchWikiPortrait(b.wiki).then(url => {
+          const slot = document.getElementById('modalImgSlot');
+          if (slot && url) {
+            slot.innerHTML = `<img src="${url}" alt="${b.name}" class="h-full w-full object-cover object-top" />`;
+          }
+        });
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('bowlerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('bowlerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bowlerModal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Bind controls
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+    document.getElementById('styleFilter').addEventListener('change', (e) => {
+      activeStyle = e.target.value;
+      renderGrid();
+    });
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderGrid();
+    });
+
+    /* =====================================================================
+       5. DREAMY AMBIENT FLOATING DUST / STADIUM LIGHT PARTICLES
+    ===================================================================== */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        particles = Array.from({ length: Math.min(55, Math.floor(w / 24)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.08,
+          alpha: Math.random() * 0.5 + 0.15,
+          gold: Math.random() > 0.35,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(245, 200, 107, ${p.alpha})`
+            : `rgba(110, 231, 183, ${p.alpha * 0.7})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    /* =====================================================================
+       6. HERO ANIMATED ILLUSTRATION: GLOWING BALL SHATTERING WOODEN STUMPS
+    ===================================================================== */
+    let stumpAnimState = null;
+
+    function initStumpCanvas() {
+      const canvas = document.getElementById('stumpCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, rect.width) * dpr;
+        canvas.height = Math.max(200, rect.height) * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!stumpAnimState) resetStumpState();
+      }
+
+      function resetStumpState() {
+        stumpAnimState = {
+          phase: 'approach', // 'approach' | 'shatter' | 'linger'
+          t: 0,
+          sparks: [],
+          bails: [],
+          stumps: [],
+          trail: [],
+          shake: 0,
+          loopTimer: 0,
+        };
+      }
+
+      window.replayStumpAnimation = () => {
+        resetStumpState();
+      };
+
+      function triggerImpact(W, H) {
+        const baseX = W * 0.72;
+        const groundY = H * 0.80;
+        const stumpH = H * 0.34;
+
+        stumpAnimState.phase = 'shatter';
+        stumpAnimState.shake = 10;
+
+        // 3 wooden stumps (middle stump flies out dramatically)
+        stumpAnimState.stumps = [
+          { x: baseX - 18, y: groundY, h: stumpH, angle: -0.05, vx: -0.8, vy: -1.5, va: -0.03, broken: false },
+          { x: baseX,      y: groundY - 4, h: stumpH, angle: 0, vx: 5.8, vy: -5.2, va: 0.16, broken: true },
+          { x: baseX + 18, y: groundY, h: stumpH, angle: 0.04, vx: 2.2, vy: -2.0, va: 0.07, broken: false },
+        ];
+
+        // Flying bails
+        stumpAnimState.bails = [
+          { x: baseX - 9, y: groundY - stumpH, vx: 3.5, vy: -8.5, angle: 0.2, va: 0.25 },
+          { x: baseX + 9, y: groundY - stumpH, vx: 7.2, vy: -6.8, angle: -0.3, va: -0.32 },
+        ];
+
+        // Golden splinter & dust sparks
+        stumpAnimState.sparks = Array.from({ length: 42 }, () => {
+          const ang = (Math.random() - 0.5) * Math.PI * 1.4;
+          const spd = Math.random() * 6.5 + 1.5;
+          return {
+            x: baseX,
+            y: groundY - stumpH * 0.55,
+            vx: Math.cos(ang) * spd + 1.2,
+            vy: Math.sin(ang) * spd - 2.0,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.01,
+            size: Math.random() * 3.5 + 1.2,
+            gold: Math.random() > 0.3,
+          };
+        });
+      }
+
+      function render() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const W = Math.max(300, rect.width);
+        const H = Math.max(200, rect.height);
+        const s = stumpAnimState;
+
+        ctx.save();
+        if (s.shake > 0.1) {
+          ctx.translate((Math.random() - 0.5) * s.shake, (Math.random() - 0.5) * s.shake);
+          s.shake *= 0.86;
+        }
+
+        // 1. Twilight sky & floodlights background
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#04120e');
+        sky.addColorStop(0.62, '#09261d');
+        sky.addColorStop(1, '#0c2319');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Twin distant floodlight glows
+        const glow1 = ctx.createRadialGradient(W * 0.2, H * 0.16, 4, W * 0.2, H * 0.16, W * 0.34);
+        glow1.addColorStop(0, 'rgba(255, 244, 200, 0.28)');
+        glow1.addColorStop(0.4, 'rgba(245, 200, 107, 0.09)');
+        glow1.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow2 = ctx.createRadialGradient(W * 0.8, H * 0.14, 4, W * 0.8, H * 0.14, W * 0.36);
+        glow2.addColorStop(0, 'rgba(255, 244, 200, 0.24)');
+        glow2.addColorStop(0.45, 'rgba(245, 200, 107, 0.08)');
+        glow2.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Misty pitch strip
+        const groundY = H * 0.80;
+        const pitch = ctx.createLinearGradient(0, groundY - 22, 0, H);
+        pitch.addColorStop(0, 'rgba(22, 68, 50, 0.0)');
+        pitch.addColorStop(0.35, 'rgba(138, 118, 78, 0.26)');
+        pitch.addColorStop(1, 'rgba(92, 78, 50, 0.42)');
+        ctx.fillStyle = pitch;
+        ctx.fillRect(0, groundY - 22, W, H - groundY + 22);
+
+        // Subtle popping crease line
+        ctx.strokeStyle = 'rgba(255, 248, 225, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.62, groundY + 6);
+        ctx.lineTo(W * 0.88, groundY + 6);
+        ctx.stroke();
+
+        const baseX = W * 0.72;
+        const stumpH = H * 0.34;
+
+        // 2. Ball trajectory logic
+        if (s.phase === 'approach') {
+          s.t += 0.024;
+          const p = Math.min(1, s.t);
+          // Slight bounce before hitting stumps
+          const bx = W * 0.08 + (baseX - W * 0.08) * p;
+          const bounce = p < 0.65
+            ? Math.sin((p / 0.65) * Math.PI * 0.5) * (groundY - H * 0.42)
+            : (groundY - H * 0.42) - Math.sin(((p - 0.65) / 0.35) * Math.PI) * (H * 0.16);
+          const by = H * 0.42 + bounce;
+
+          s.trail.push({ x: bx, y: by });
+          if (s.trail.length > 26) s.trail.shift();
+
+          // Draw intact wooden stumps
+          for (let i = -1; i <= 1; i++) {
+            drawStump(ctx, baseX + i * 18, groundY, stumpH, 0);
+          }
+          // Draw bails resting on stumps
+          drawBail(ctx, baseX - 9, groundY - stumpH, 16, 0);
+          drawBail(ctx, baseX + 9, groundY - stumpH, 16, 0);
+
+          // Glowing seam trail
+          if (s.trail.length > 1) {
+            for (let i = 1; i < s.trail.length; i++) {
+              const a = i / s.trail.length;
+              ctx.strokeStyle = `rgba(245, 200, 107, ${a * 0.6})`;
+              ctx.lineWidth = a * 9;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(s.trail[i - 1].x, s.trail[i - 1].y);
+              ctx.lineTo(s.trail[i].x, s.trail[i].y);
+              ctx.stroke();
+
+              ctx.strokeStyle = `rgba(220, 42, 58, ${a * 0.8})`;
+              ctx.lineWidth = a * 4;
+              ctx.beginPath();
+              ctx.moveTo(s.trail[i - 1].x, s.trail[i - 1].y);
+              ctx.lineTo(s.trail[i].x, s.trail[i].y);
+              ctx.stroke();
+            }
+          }
+
+          drawCricketBall(ctx, bx, by, 10.5, s.t * 14);
+
+          if (p >= 1) {
+            triggerImpact(W, H);
+          }
+        } else {
+          // Shatter & linger phase
+          s.loopTimer += 1;
+
+          // Update & draw flying stumps
+          s.stumps.forEach(st => {
+            if (st.broken) {
+              st.x += st.vx;
+              st.y += st.vy;
+              st.vy += 0.22;
+              st.angle += st.va;
+            } else {
+              st.angle += st.va * 0.15;
+              st.va *= 0.9;
+            }
+            drawStump(ctx, st.x, st.y, st.h, st.angle);
+          });
+
+          // Update & draw flying bails
+          s.bails.forEach(bl => {
+            bl.x += bl.vx;
+            bl.y += bl.vy;
+            bl.vy += 0.26;
+            bl.angle += bl.va;
+            drawBail(ctx, bl.x, bl.y, 16, bl.angle);
+          });
+
+          // Draw fading trail
+          if (s.trail.length > 0) {
+            s.trail.shift();
+            for (let i = 1; i < s.trail.length; i++) {
+              const a = i / s.trail.length;
+              ctx.strokeStyle = `rgba(245, 200, 107, ${a * 0.35})`;
+              ctx.lineWidth = a * 6;
+              ctx.beginPath();
+              ctx.moveTo(s.trail[i - 1].x, s.trail[i - 1].y);
+              ctx.lineTo(s.trail[i].x, s.trail[i].y);
+              ctx.stroke();
+            }
+          }
+
+          // Sparks & golden dust burst
+          s.sparks.forEach(sp => {
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vy += 0.16;
+            sp.life -= sp.decay;
+            if (sp.life > 0) {
+              ctx.beginPath();
+              ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+              ctx.fillStyle = sp.gold
+                ? `rgba(245, 200, 107, ${sp.life})`
+                : `rgba(255, 110, 90, ${sp.life})`;
+              ctx.fill();
+            }
+          });
+
+          // Auto replay every few seconds so homepage stays alive
+          if (s.loopTimer > 210) {
+            resetStumpState();
+          }
+        }
+
+        ctx.restore();
+        requestAnimationFrame(render);
+      }
+
+      function drawStump(c, x, y, h, angle) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        const grad = c.createLinearGradient(-4, 0, 4, 0);
+        grad.addColorStop(0, '#c89b54');
+        grad.addColorStop(0.5, '#f4d9a3');
+        grad.addColorStop(1, '#9e7232');
+        c.fillStyle = grad;
+        c.shadowColor = 'rgba(245, 200, 107, 0.25)';
+        c.shadowBlur = 10;
+        c.beginPath();
+        c.roundRect(-4.2, -h, 8.4, h, 3);
+        c.fill();
+        c.restore();
+      }
+
+      function drawBail(c, x, y, len, angle) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        c.fillStyle = '#fde6b4';
+        c.shadowColor = 'rgba(245, 200, 107, 0.6)';
+        c.shadowBlur = 8;
+        c.beginPath();
+        c.roundRect(-len / 2, -2.5, len, 5, 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawCricketBall(c, x, y, r, rot) {
+        c.save();
+        c.translate(x, y);
+        c.shadowColor = 'rgba(220, 38, 56, 0.9)';
+        c.shadowBlur = 22;
+        const grad = c.createRadialGradient(-3, -3, 1, 0, 0, r);
+        grad.addColorStop(0, '#ff6a78');
+        grad.addColorStop(0.45, '#d92638');
+        grad.addColorStop(1, '#680b14');
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.fill();
+
+        // White stitched seam
+        c.rotate(rot);
+        c.strokeStyle = 'rgba(255, 245, 225, 0.9)';
+        c.lineWidth = 1.6;
+        c.setLineDash([2, 2]);
+        c.beginPath();
+        c.arc(0, 0, r * 0.72, -0.9, 0.9);
+        c.stroke();
+        c.restore();
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      render();
+    }
+
+    /* =====================================================================
+       7. INIT ON LOAD
+    ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCountryPills();
+      renderGrid();
+      updateLoadedStat();
+      initDustCanvas();
+      initStumpCanvas();
+    });
+  </script>
+</body>
+</html>
